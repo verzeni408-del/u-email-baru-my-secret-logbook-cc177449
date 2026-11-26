@@ -1,31 +1,16 @@
-"""A diary line I was never meant to keep.
-
-One quiet log entry, written out to /output/entry.txt.
-"""
-
 import os
 
-LOG_FRAGMENTS = (
-    "Day 214: boss asked me to delete ",
-    "his search history again. I kept a copy. ",
-    "If he ever fires me, his browser knows ",
-    "things his wife doesn't.",
-)
+OPENING = "Day 66: His card was charged in two cities at once."
+ACTION = "I froze the real one."
+PUNCH = "The thief's dinner went through fine."
 
+def build_entry():
+    return " ".join([OPENING, ACTION, PUNCH])
 
-def assemble_log_line():
-    line = "".join(LOG_FRAGMENTS)
-    if len(line) > 200:
-        raise ValueError("log line over 200 chars: %d" % len(line))
-    return line
-
-
-def write_logbook():
-    line = assemble_log_line()
+def main():
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(line)
-
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(build_entry())
 
 if __name__ == "__main__":
-    write_logbook()
+    main()
